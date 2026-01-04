@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <title>Document</title>
+</head>
+<body class="bg-black text-white">
+    <div class="w-[100vw] h-[100vh] flex justify-center items-center absolute">
+        <!-- circles -->
+        <div class="circle1"></div>
+        <div class="circle2"></div>
+        
+        <!-- card -->
+        <div class="flex flex-col gap-8 p-10 py-16 border-2 text-center rounded-lg backdrop-blur-3xl card">
+            <!-- img -->
+            <div class="flex justify-center">
+                <img src="img/sachin.heic" alt="sachin-img" class="w-36 rounded-[50%] ">
+            </div>
+            <!-- name -->
+            <p class="text-2xl font-bold">Sachin Choudhary</p>
+            <!-- text -->
+            <p class="text-lg opacity-80">Founder, GWP</p>
+            <!-- social media -->
+            <div class="text-sm opacity-80 flex gap-4">
+                <button onclick="openModal()" class="border p-2 rounded-md flex flex-row gap-2 justify-center items-center px-3 hover:text-black hover:bg-white transition duration-300">
+                    <!-- icon -->
+                    <i class="fa-solid fa-share text-sm opacity-80 "></i>
+                    <!-- text -->
+                    <p>Share My Profile</p>
+                </button>
+
+                <button class="border p-2 px-9 rounded-md hover:text-black hover:bg-white transition duration-300">
+                    Follow Me
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal">
+        <div class="modal-header">
+            <h1>Share My Profile</h1>
+            <div>
+                <i onclick="closeModal()" class="fa-solid fa-xmark close"></i>
+            </div>
+        </div>
+
+        <div>
+
+            <h3>Share this via</h3>
+            <div class="icon-container">
+                <a href="#" class="icon" id="facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="icon" id="twitter">
+                <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a href="#" class="icon" id="instagram">
+                <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="icon" id="whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="#" class="icon" id="telegram">
+                <i class="fa-brands fa-telegram"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- overlay -->
+    <div onclick="closeModal()" class="overlay"></div>
+
+
+    <script src="index.js"></script>
+</body>
+</html>

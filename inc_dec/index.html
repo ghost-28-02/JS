@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css" />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <title>Document</title>
+</head>
+<body class="font-sans">
+  <div class="w-[100vw] h-[100vh] flex justify-center items-center 
+              bg-gradient-to-r from-teal-400 via-cyan-500 to-sky-600">
+    <div class="flex flex-col justify-center items-center gap-6 
+                bg-white/20 backdrop-blur-lg p-8 rounded-2xl shadow-xl">
+      
+      <!-- Heading -->
+      <div class="text-white text-3xl font-bold tracking-wide drop-shadow-md">
+        Increment & Decrement
+      </div>
+
+      <!-- Counter Box -->
+      <div class="flex flex-row items-center gap-8 bg-white/30 backdrop-blur-md 
+                  rounded-xl px-8 py-4 shadow-lg">
+        
+        <!-- Minus Button -->
+        <button onclick="decrement()" class="w-12 h-12 flex justify-center items-center 
+                       bg-red-500 text-white rounded-lg 
+                       hover:scale-110 hover:bg-red-600 transition-transform">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+
+        <!-- Number Display -->
+        <div class="text-3xl font-bold text-white min-w-[60px] text-center drop-shadow-md" id="digit">
+          0
+        </div>
+
+        <!-- Plus Button -->
+        <button onclick="increment( )" class="w-12 h-12 flex justify-center items-center 
+                       bg-green-500 text-white rounded-lg 
+                       hover:scale-110 hover:bg-green-600 transition-transform">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

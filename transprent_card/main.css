@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* card (extra blur + glass effect) */
+.card {
+  background: rgba(255, 255, 255, 0.2); /* semi-transparent */
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* modal */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 600px; /* wider modal */
+  max-width: 90vw;
+  background: rgba(17, 17, 17, 0.5); /* transparent dark */
+  color: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.6);
+  z-index: 50;
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+.modal.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+/* modal header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+}
+
+.modal-header h1 {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.close {
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: 0.3s ease;
+}
+
+.close:hover {
+  color: red;
+  transform: rotate(90deg);
+}
+
+/* overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.overlayactive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* social icons */
+.icon-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 1rem;
+}
+
+.icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: currentColor;
+  transition: all 0.3s ease;
+  background-color: transparent; /* keep it empty by default */
+}
+
+.icon:hover {
+  background-color: rgba(24, 119, 242, 0.2); /* semi-transparent brand color */
+  color: currentColor;                        /* keep icon visible */
+  transform: scale(1.1);
+}
+
+/* brand colors */
+#facebook {
+  border-color: #1877f2;
+  color: #1877f2;
+}
+#twitter {
+  border-color: #1da1f2;
+  color: #1da1f2;
+}
+#instagram {
+  border-color: #e1306c;
+  color: #e1306c;
+}
+#whatsapp {
+  border-color: #25d366;
+  color: #25d366;
+}
+#telegram {
+  border-color: #0088cc;
+  color: #0088cc;
+}
+
+
+.circle1,
+.circle2 {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  animation: float 10s infinite alternate;
+  z-index: -2; /* stay behind */
+}
+
+/* Red glowing circle */
+.circle1 {
+  background: radial-gradient(
+    circle,
+    rgba(255, 80, 120, 0.7) 25%,
+    /* brighter center */ rgba(255, 0, 60, 0.5) 60%,
+    /* medium glow */ transparent 100% /* fade out */
+  );
+  box-shadow: 0 0 90px 45px rgba(255, 0, 60, 0.35);
+  top: 120px;
+  left: 400px;
+}
+
+/* Purple glowing circle */
+.circle2 {
+  background: radial-gradient(
+    circle,
+    rgba(150, 100, 255, 0.7) 25%,
+    /* softer center */ rgba(100, 0, 200, 0.5) 60%,
+    /* medium glow */ transparent 100% /* fade out */
+  );
+  box-shadow: 0 0 90px 45px rgba(100, 0, 200, 0.35); /* lighter glow */
+  bottom: 120px;
+  right: 400px;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(20px, -20px) rotate(10deg);
+  }
+  50% {
+    transform: translate(-20px, 20px) rotate(-10deg);
+  }
+  75% {
+    transform: translate(10px, -10px) rotate(5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div
+        class="w-[100vw] h-[100vh] flex items-center justify-center bg-gradient-to-br from-[#F0BE96] via-[#F0B496] to-[#F08C64]">
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <p class="title">PASSWORD <br> GENERATOR</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="flex flex-col gap-5  p-7 rounded-lg">
+                        <h1 class="text-2xl text-center">Password Generator</h1>
+                        <div class="relative w-full max-w-sm">
+                            <!-- copy message positioned absolute above -->
+                            <span copy-msg>
+                                
+                            </span>
+
+                            <div
+                                class="flex items-center w-64 px-3 py-2 border rounded-lg bg-white/30 backdrop-blur-md shadow-md">
+
+                                <input type="text"
+                                    class="flex-grow bg-transparent outline-none placeholder-gray-400 text-gray-800 pr-8"
+                                    placeholder="Generated Password" password-display>
+
+                                <!-- copy icon -->
+                                <i class="fa-regular fa-copy absolute right-3 text-gray-600 hover:text-black cursor-pointer"
+                                    data-copy></i>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-5">
+                            <div class="flex flex-row justify-between text-lg">
+                                <p>Password Length</p>
+                                <p class="value"></p>
+                            </div>
+
+                            <div class="w-full">
+                                <input type="range" min="1" max="25" value="10"
+                                    class="w-full h-1 bg-gray-300 rounded-lg appearance-none cursor-pointer"
+                                    id="slider">
+                            </div>
+
+                            <div class="flex flex-col gap-3">
+                                <div id="checklist" class="flex gap-1">
+                                    <input checked="" value="1" name="r" type="checkbox" id="01" lowercase>
+                                    <label for="01">Include Lowercase Letters</label>
+                                    <input value="2" name="r" type="checkbox" id="02" uppercase>
+                                    <label for="02">Include Uppercase Letters</label>
+                                    <input value="3" name="r" type="checkbox" id="03" numbers>
+                                    <label for="03">Include Numbers</label>
+                                    <input value="4" name="r" type="checkbox" id="04" symbols>
+                                    <label for="04">Include Symbols</label>
+                                </div>
+
+
+
+                                <div class="flex flex-row justify-between items-center">
+                                    <p class="text-xl">Strength</p>
+                                    <div indicator
+                                        class="w-4 h-4 rounded-full bg-white shadow-[0_0_9px_9px_rgba(255,255,255,1)]">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- From Uiverse.io by MuhammadHasann -->
+                            <button generateBtn>
+                                GENERATE
+                                <div class="star-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1"
+                                        style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+                                        viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <defs></defs>
+                                        <g id="Layer_x0020_1">
+                                            <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                                            <path class="fil0"
+                                                d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z">
+                                            </path>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="star-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1"
+                                        style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+                                        viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <defs></defs>
+                                        <g id="Layer_x0020_1">
+                                            <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                                            <path class="fil0"
+                                                d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z">
+                                            </path>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="star-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1"
+                                        style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+                                        viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <defs></defs>
+                                        <g id="Layer_x0020_1">
+                                            <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                                            <path class="fil0"
+                                                d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z">
+                                            </path>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="star-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1"
+                                        style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+                                        viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <defs></defs>
+                                        <g id="Layer_x0020_1">
+                                            <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                                            <path class="fil0"
+                                                d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z">
+                                            </path>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="star-5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1"
+                                        style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+                                        viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <defs></defs>
+                                        <g id="Layer_x0020_1">
+                                            <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                                            <path class="fil0"
+                                                d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z">
+                                            </path>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="star-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1"
+                                        style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+                                        viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <defs></defs>
+                                        <g id="Layer_x0020_1">
+                                            <metadata id="CorelCorpID_0Corel-Layer"></metadata>
+                                            <path class="fil0"
+                                                d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z">
+                                            </path>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    </div>
+
+
+    <script src="index.js"></script>
+</body>
+
+</html>
